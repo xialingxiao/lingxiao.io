@@ -56,6 +56,7 @@
   .project .meta { font-size: 13px; color: rgb(var(--ink) / .45); }
   .project .tag { margin: 0 0 8px; color: inherit; font: italic 400 26px/1.2 Georgia, "Times New Roman", serif; }
   .project p { margin: 0; color: rgb(var(--ink) / .69); }
+  .project .shot { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin-top: 16px; border-radius: 6px; border: 1px solid rgb(var(--ink) / .08); }
   .project .go { color: rgb(var(--ink) / .45); font-size: 14px; white-space: nowrap; }
   .project { position: relative; }
   .project .code { display: block; position: absolute; top: 60px; right: 0; padding: 0; font-size: 14px; color: rgb(var(--ink) / .45); }
@@ -69,6 +70,7 @@
     .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 56px; }
     .pixel { max-width: 260px; justify-self: center; }
     .project a { grid-template-columns: 1fr; padding: 24px 0; }
+    .project .shot { max-width: 360px; }
     .project .code { top: auto; bottom: 24px; }
   }
 </style>
@@ -97,7 +99,7 @@
   <ul class="projects">
     <li class="project">
       <a href="https://anymcp.chat" target="_blank" rel="noopener">
-        <div><h3>anymcp.chat</h3><div class="meta">Open source</div></div>
+        <div><h3>anymcp.chat</h3><div class="meta">Open source</div><img class="shot" src="/projects/anymcp.png" alt="" width="1200" height="630" loading="lazy"></div>
         <div>
           <p class="tag">Their agent, your tools</p>
           <p>An agent bar for any web app with an MCP server: each user gets their own Claude agent, on their own Sprite, that can only use the app's MCP. minmax.page and Agent Keyboard Cloud run on it.</p>
@@ -108,7 +110,7 @@
     </li>
     <li class="project">
       <a href="https://minmax.page" target="_blank" rel="noopener">
-        <div><h3>minmax.page</h3><div class="meta">Oct 2026 – present</div></div>
+        <div><h3>minmax.page</h3><div class="meta">Oct 2026 – present</div><img class="shot" src="/projects/minmax.png" alt="" width="1200" height="630" loading="lazy"></div>
         <div>
           <p class="tag">Minimal styling, maximum substance</p>
           <p>Stop formatting your CV: minmax handles the layout, you bring the experience. Write and publish it from Claude, ChatGPT or Cursor through an MCP server, find people by skill in Explore, or ask its built-in agent to edit your page.</p>
@@ -118,7 +120,7 @@
     </li>
     <li class="project">
       <a href="https://agentkeyboard.com" target="_blank" rel="noopener">
-        <div><h3>Agent Keyboard</h3><div class="meta">Open source, with Vibhas Jain</div></div>
+        <div><h3>Agent Keyboard</h3><div class="meta">Open source, with Vibhas Jain</div><img class="shot" src="/projects/agent-keyboard.jpg" alt="" width="1200" height="630" loading="lazy"></div>
         <div>
           <p class="tag">Change your app by talking to it</p>
           <p>A prompt bar that edits the site it sits on: ask for a change, and a real Claude Code session edits the repo and ships it. I built Sandboxes, Notes, @mentions, webhooks, and moving a site between servers.</p>
@@ -129,7 +131,7 @@
     </li>
     <li class="project">
       <a href="https://agentkeyboard.com/start" target="_blank" rel="noopener">
-        <div><h3>Agent Keyboard Cloud</h3><div class="meta">Open source, with Vibhas Jain</div></div>
+        <div><h3>Agent Keyboard Cloud</h3><div class="meta">Open source, with Vibhas Jain</div><img class="shot" src="/projects/agent-keyboard-cloud.jpg" alt="" width="1200" height="630" loading="lazy"></div>
         <div>
           <p class="tag">Your own Agent Keyboard in five minutes</p>
           <p>Set it up entirely in the browser: it runs on a Sprite in your own Fly account with your own Claude plan, even before you have a site. I built the move from self-hosting to the managed control plane.</p>
@@ -140,7 +142,7 @@
     </li>
     <li class="project">
       <a href="https://github.com/anymcp-chat/agentbar.md" target="_blank" rel="noopener">
-        <div><h3>agentbar.md</h3><div class="meta">Open standard, v0.1 draft</div></div>
+        <div><h3>agentbar.md</h3><div class="meta">Open standard, v0.1 draft</div><img class="shot" src="/projects/agentbar.png" alt="" width="1200" height="630" loading="lazy"></div>
         <div>
           <p class="tag">Chat bars that share a page</p>
           <p>A small convention that lets several AI chat bars live on one web page without clashing: they take turns opening, move aside for a docked panel, and stack their pills. Agent Keyboard and anymcp follow all four rules.</p>
