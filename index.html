@@ -64,6 +64,8 @@
   .project { position: relative; }
   .project .code { display: block; position: absolute; top: 60px; right: 0; padding: 0; font-size: 14px; color: rgb(var(--ink) / .45); }
   @media (hover: hover) { .project a:hover .tag, .project a:hover .go, .project a.code:hover { color: rgb(var(--ink)); } }
+  .projects { container-type: inline-size; }
+  @container (width < 820px) { .project a { grid-template: "title go" auto "text shot" 1fr / minmax(0, 1fr) 180px; } }
 
   .site-footer { max-width: 920px; margin: 0 auto; padding: 0 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
   .site-footer .site-nav { justify-content: center; padding-top: 24px; border-top: 1px solid rgb(var(--ink) / .08); color: rgb(var(--ink) / .45); }
