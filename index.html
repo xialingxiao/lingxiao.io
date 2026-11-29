@@ -51,7 +51,7 @@
   .label { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--ink) / .45); }
   .projects { list-style: none; margin: 0 0 96px; padding: 0; border-top: 1px solid rgb(var(--ink) / .08); }
   .project { border-bottom: 1px solid rgb(var(--ink) / .08); }
-  .project a { display: grid; grid-template: "title text go" auto "title text shot" 1fr / 200px minmax(0, 1fr) 180px; gap: 12px 32px; padding: 32px 0; text-decoration: none; }
+  .project a { display: grid; grid-template: "title go" auto "text shot" 1fr / minmax(0, 1fr) 180px; gap: 12px 32px; padding: 32px 0; text-decoration: none; }
   .project a > div:first-child { grid-area: title; }
   .project a > div:last-of-type { grid-area: text; }
   .project .go { grid-area: go; justify-self: end; }
@@ -59,13 +59,11 @@
   .project .meta { font-size: 13px; color: rgb(var(--ink) / .45); }
   .project .tag { margin: 0 0 8px; color: inherit; font: italic 400 26px/1.2 Georgia, "Times New Roman", serif; }
   .project p { margin: 0; color: rgb(var(--ink) / .69); }
-  .project .shot { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; grid-area: shot; margin-top: 28px; border-radius: 6px; border: 1px solid rgb(var(--ink) / .08); }
+  .project .shot { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; grid-area: shot; border-radius: 6px; border: 1px solid rgb(var(--ink) / .08); }
   .project .go { color: rgb(var(--ink) / .45); font-size: 14px; white-space: nowrap; }
   .project { position: relative; }
   .project .code { display: block; position: absolute; top: 60px; right: 0; padding: 0; font-size: 14px; color: rgb(var(--ink) / .45); }
   @media (hover: hover) { .project a:hover .tag, .project a:hover .go, .project a.code:hover { color: rgb(var(--ink)); } }
-  .projects { container-type: inline-size; }
-  @container (width < 820px) { .project a { grid-template: "title go" auto "text shot" 1fr / minmax(0, 1fr) 180px; } }
 
   .site-footer { max-width: 920px; margin: 0 auto; padding: 0 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
   .site-footer .site-nav { justify-content: center; padding-top: 24px; border-top: 1px solid rgb(var(--ink) / .08); color: rgb(var(--ink) / .45); }
