@@ -1,0 +1,11 @@
+{
+  "name": "lingxiao-io-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}
