@@ -16,7 +16,7 @@ async function axe(page, where) {
 
 test('home: hero, nav and projects', async ({ page }, info) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Lingxiao Xia, Staff Engineer');
+  await expect(page).toHaveTitle('Lingxiao Xia, Aspiring builder, ex-founder, not a real doctor');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Lingxiao Xia');
   const header = page.getByRole('navigation', { name: 'Links', exact: true });
   await expect(header.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/xialingxiao');
