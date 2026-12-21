@@ -29,61 +29,76 @@
   a:focus-visible, button:focus-visible { outline: 2px solid #9aa6ff; outline-offset: 3px; border-radius: 4px; }
   .serif { font: italic 400 1em/1 Georgia, "Times New Roman", serif; }
 
-  .site-header { position: sticky; top: 0; z-index: 50; height: 64px; box-sizing: border-box; padding: 0 max(20px, 50% - 460px);
+  .site-header { position: sticky; top: 0; z-index: 50; height: 64px; box-sizing: border-box; padding: 0 max(20px, 50% - 540px);
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     background: rgb(var(--paper) / .72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-bottom: 1px solid rgb(var(--ink) / .06); }
-  .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; white-space: nowrap; }
-  .brand b { font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
-  .brand span { color: rgb(var(--ink) / var(--muted)); font-size: 16px; }
-  .site-nav { display: flex; align-items: center; gap: 4px; font-size: 14px; color: rgb(var(--ink) / .69); }
+  .brand { font-size: 15px; font-weight: 500; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .site-nav { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgb(var(--ink) / .69); }
   .site-nav button { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
   .site-nav a, .site-nav button { justify-content: center; min-width: 32px; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; text-decoration: none; }
   @media (hover: hover) { .site-nav a:hover, .site-nav button:hover { color: rgb(var(--ink) / .93); } }
 
-  main { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; padding: 88px 0 72px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; padding: 80px 0 96px; }
   .hero h1 { margin: 0 0 24px; font-size: clamp(44px, 7vw, 72px); line-height: 1.02; font-weight: 600; letter-spacing: -.03em; }
-  .hero h1 .serif { display: inline-block; margin-top: 8px; font-size: .55em; line-height: 1.2; font-weight: 400; letter-spacing: -.01em; }
-  .hero p { margin: 0 0 14px; max-width: 34em; font-size: 18px; color: rgb(var(--ink) / .69); }
-  .hero .where { display: flex; align-items: center; gap: 6px; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
+  .hero h1 .serif { display: inline-block; margin-top: 12px; font-size: .4em; line-height: 1.2; letter-spacing: -.01em; }
+  .now { margin: 0 0 32px; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgb(var(--ink) / .25); font-size: 14px; font-weight: 500; text-decoration: none; }
+  .btn.primary { background: rgb(var(--ink)); color: rgb(var(--paper)); border-color: transparent; }
+  .chip { min-height: 36px; padding: 0 14px; font-weight: 400; position: relative; z-index: 1; }
+  @media (hover: hover) { .btn:hover { border-color: rgb(var(--ink) / .6); } .btn.primary:hover { opacity: .85; } }
   .pixel { width: 100%; height: auto; aspect-ratio: 379 / 499; border-radius: 20px; image-rendering: pixelated; }
 
-  .label { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--ink) / var(--muted)); }
-  .projects { list-style: none; margin: 0 0 96px; padding: 0; border-top: 1px solid rgb(var(--ink) / .08); }
-  .project { border-bottom: 1px solid rgb(var(--ink) / .08); }
-  .project a { display: grid; grid-template: "title go" auto "text shot" 1fr / minmax(0, 1fr) 180px; gap: 12px 32px; padding: 32px 0; text-decoration: none; }
-  .project a > div:first-child { grid-area: title; }
-  .project a > div:last-of-type { grid-area: text; }
-  .project .go { grid-area: go; justify-self: end; }
-  .project h3 { margin: 0; font-size: 17px; font-weight: 500; }
-  .project .meta { font-size: 13px; color: rgb(var(--ink) / var(--muted)); }
-  .project .tag { margin: 0 0 8px; color: inherit; font: italic 400 26px/1.2 Georgia, "Times New Roman", serif; }
-  .project p { margin: 0; color: rgb(var(--ink) / .69); }
-  .project .shot { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; grid-area: shot; border-radius: 6px; border: 1px solid rgb(var(--ink) / .08); }
-  .project .go { color: rgb(var(--ink) / var(--muted)); font-size: 14px; white-space: nowrap; }
-  .project { position: relative; }
-  .project .code { display: block; position: absolute; top: 60px; right: 0; padding: 0; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
-  @media (hover: hover) { .project a:hover .tag, .project a:hover .go, .project a.code:hover { color: rgb(var(--ink)); } }
+  .label { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid rgb(var(--ink) / .08); font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--ink) / var(--muted)); scroll-margin-top: 80px; }
+  .projects { list-style: none; margin: 0 0 96px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .project { position: relative; padding: 16px; border: 1px solid rgb(var(--ink) / .1); border-radius: 16px; background: rgb(var(--ink) / .025); }
+  .project.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 24px; }
+  .project.featured .shot { order: 1; }
+  .project.featured.flip .shot { order: -1; }
+  .eyebrow { margin: 0 0 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--ink) / var(--muted)); }
+  .project h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .featured h3 { font-size: 28px; }
+  .project h3 a { text-decoration: none; }
+  .project:not(.featured) h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .project .tag { margin: 4px 0 12px; font: italic 400 20px/1.3 Georgia, "Times New Roman", serif; }
+  .project p { margin: 0 0 16px; color: rgb(var(--ink) / .69); }
+  .project .shot { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 10px; border: 1px solid rgb(var(--ink) / .08); }
+  .project:not(.featured) .shot { margin-bottom: 16px; }
+  .project .code { position: relative; z-index: 1; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
+  @media (hover: hover) { .project:not(.featured):hover { border-color: rgb(var(--ink) / .3); } .project .code:hover { color: rgb(var(--ink)); } }
 
-  .site-footer { max-width: 920px; margin: 0 auto; padding: 0 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
-  .site-footer .site-nav { justify-content: center; padding-top: 24px; border-top: 1px solid rgb(var(--ink) / .08); color: rgb(var(--ink) / var(--muted)); }
+  .site-footer { max-width: 1080px; margin: 0 auto; padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgb(var(--ink) / .08); box-sizing: border-box; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
+  .site-footer .site-nav { color: inherit; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise { from { opacity: 0; translate: 0 var(--rise, 16px); } }
+    .site-header { animation: rise .4s ease-out both; --rise: 0px; }
+    .hero h1, .hero h1 .serif, .now, .actions, .pixel { animation: rise .4s cubic-bezier(.2, .7, .3, 1) both; }
+    .hero h1 { animation-delay: .1s; } .hero h1 .serif { animation-delay: .16s; } .now { animation-delay: .22s; } .actions { animation-delay: .28s; } .pixel { animation-delay: .34s; }
+    @supports (animation-timeline: view()) {
+      .project { --rise: 24px; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+    }
+  }
 
   @media (width <= 699px) {
-    .brand span { display: none; }
-    .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 56px; }
-    .pixel { max-width: 260px; justify-self: center; }
-    .project a { grid-template: "title" "shot" "text" "go" / 1fr; padding: 24px 0; }
-    .project .shot { max-width: 360px; margin-top: 0; }
-    .project .go { justify-self: start; }
-    .project .code { top: auto; bottom: 24px; }
+    .site-nav .text { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 64px; }
+    .pixel { max-width: 240px; }
+    .projects, .project.featured { grid-template-columns: 1fr; }
+    .project.featured { gap: 16px; padding: 16px; }
+    .project.featured .shot { order: -1; }
+    .featured h3 { font-size: 24px; }
+    .site-footer { flex-direction: column; gap: 8px; }
   }
 </style>
 </head>
 <body>
 <!-- Icons (CV, theme, location): Lucide, lucide.dev, ISC licence. -->
 <header class="site-header">
-  <a class="brand" href="/"><b>Lingxiao Xia</b><span class="serif">Aspiring builder, ex-founder, not a real doctor 🎓</span></a>
+  <a class="brand" href="/">Lingxiao Xia</a>
   <nav class="site-nav" aria-label="Links">
+    <a class="text" href="#projects">Projects</a>
     <a href="https://github.com/xialingxiao" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
     <a href="https://cv.lingxiao.io" aria-label="CV" title="CV"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></a>
     <button type="button" id="theme" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg></button>
@@ -94,70 +109,80 @@
   <section class="hero">
     <div>
       <h1>Lingxiao Xia<br><span class="serif">Aspiring builder, ex-founder, not a real doctor 🎓</span></h1>
-      <p class="where"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>San Jose</p>
+      <p class="now">Now: applied AI at TikTok CRM · San Jose</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="https://cv.lingxiao.io">Read CV ↗</a>
+      </div>
     </div>
     <img class="pixel" src="/pixel.webp" width="379" height="499" alt="Pixel-art Lingxiao clinking two glasses together and drinking">
   </section>
 
-  <h2 class="label">Projects</h2>
+  <h2 class="label" id="projects">Projects</h2>
   <ul class="projects">
-    <li class="project">
-      <a href="https://anymcp.chat" target="_blank" rel="noopener">
-        <div><h3>anymcp.chat</h3><div class="meta">Open source</div></div><img class="shot" src="/projects/anymcp.png" alt="" width="1200" height="630" loading="lazy">
-        <div>
-          <p class="tag">Their agent, your tools</p>
-          <p>An agent bar for any web app with an MCP server: each user gets their own Claude agent, on their own Sprite, starting with the app's MCP. Users can add their own MCP servers and skills, connect Gmail, Calendar and a browser, set scheduled runs and chat from Telegram. Try it free with no sign-in in the Pop Art Studio, where Claude turns your photos into moving pop-art prints. minmax.page and Agent Keyboard Cloud run on it.</p>
-        </div>
-        <span class="go">anymcp.chat ↗</span>
-      </a>
-      <a class="code" href="https://github.com/anymcp-chat/anymcp.chat" target="_blank" rel="noopener">GitHub ↗</a>
+    <li class="project featured">
+      <img class="shot" src="/projects/anymcp.png" alt="" width="1200" height="630" loading="lazy">
+      <div>
+        <p class="eyebrow">Featured · Open source</p>
+        <h3><a href="https://anymcp.chat" target="_blank" rel="noopener">anymcp.chat</a></h3>
+        <p class="tag">Their agent, your tools</p>
+        <p>An agent bar for any web app with an MCP server: each user gets their own Claude agent, on their own Sprite, starting with the app's MCP. Users can add their own MCP servers and skills, connect Gmail, Calendar and a browser, set scheduled runs and chat from Telegram. Try it free with no sign-in in the Pop Art Studio, where Claude turns your photos into moving pop-art prints. minmax.page and Agent Keyboard Cloud run on it.</p>
+        <div class="actions"><a class="btn chip" href="https://anymcp.chat" target="_blank" rel="noopener">anymcp.chat ↗</a>
+          <a class="btn chip" href="https://github.com/anymcp-chat/anymcp.chat" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </li>
+    <li class="project featured flip">
+      <img class="shot" src="/projects/onionskin.png" alt="" width="1200" height="630" loading="lazy">
+      <div>
+        <p class="eyebrow">Featured · Animation</p>
+        <h3><a href="https://onionskin.studio" target="_blank" rel="noopener">onionskin.studio</a></h3>
+        <p class="tag">Design the motion before you build it</p>
+        <p>Sketch your UI's motion, get it critiqued by an AI motion director, and export the CSS. Your agent edits the scene through an MCP server, and every edit comes back with a picture of the result.</p>
+        <div class="actions"><a class="btn chip" href="https://onionskin.studio" target="_blank" rel="noopener">onionskin.studio ↗</a></div>
+      </div>
     </li>
     <li class="project">
-      <a href="https://minmax.page" target="_blank" rel="noopener">
-        <div><h3>minmax.page</h3><div class="meta">Oct 2026 – present</div></div><img class="shot" src="/projects/minmax.png" alt="" width="1200" height="630" loading="lazy">
-        <div>
-          <p class="tag">Minimal styling, maximum substance</p>
-          <p>Stop formatting your CV: minmax handles the layout, you bring the experience. Write and publish it from Claude, ChatGPT or Cursor through an MCP server, find people by skill in Explore, then message the people who connect, or let its built-in agent edit your page and reply for you.</p>
-        </div>
-        <span class="go">minmax.page ↗</span>
-      </a>
+      <img class="shot" src="/projects/minmax.png" alt="" width="1200" height="630" loading="lazy">
+      <div>
+        <p class="eyebrow">Oct 2026 – present</p>
+        <h3><a href="https://minmax.page" target="_blank" rel="noopener">minmax.page</a></h3>
+        <p class="tag">Minimal styling, maximum substance</p>
+        <p>Stop formatting your CV: minmax handles the layout, you bring the experience. Write and publish it from Claude, ChatGPT or Cursor through an MCP server, find people by skill in Explore, then message the people who connect, or let its built-in agent edit your page and reply for you.</p>
+      </div>
     </li>
     <li class="project">
-      <a href="https://agentkeyboard.com" target="_blank" rel="noopener">
-        <div><h3>Agent Keyboard</h3><div class="meta">Open source, with Vibhas Jain</div></div><img class="shot" src="/projects/agent-keyboard.jpg" alt="" width="1200" height="630" loading="lazy">
-        <div>
-          <p class="tag">Change your app by talking to it</p>
-          <p>A prompt bar that edits the site it sits on: ask for a change, and a real Claude Code session edits the repo and ships it. I built Sandboxes, Notes, @mentions, webhooks, and moving a site between servers.</p>
-        </div>
-        <span class="go">agentkeyboard.com ↗</span>
-      </a>
-      <a class="code" href="https://github.com/vibhasjain/agent-keyboard" target="_blank" rel="noopener">GitHub ↗</a>
+      <img class="shot" src="/projects/agent-keyboard.jpg" alt="" width="1200" height="630" loading="lazy">
+      <div>
+        <p class="eyebrow">Open source, with Vibhas Jain</p>
+        <h3><a href="https://agentkeyboard.com" target="_blank" rel="noopener">Agent Keyboard</a></h3>
+        <p class="tag">Change your app by talking to it</p>
+        <p>A prompt bar that edits the site it sits on: ask for a change, and a real Claude Code session edits the repo and ships it. I built Sandboxes, Notes, @mentions, webhooks, and moving a site between servers.</p>
+        <a class="code" href="https://github.com/vibhasjain/agent-keyboard" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </li>
     <li class="project">
-      <a href="https://agentkeyboard.com/start" target="_blank" rel="noopener">
-        <div><h3>Agent Keyboard Cloud</h3><div class="meta">Open source, with Vibhas Jain</div></div><img class="shot" src="/projects/agent-keyboard-cloud.jpg" alt="" width="1200" height="630" loading="lazy">
-        <div>
-          <p class="tag">Your own Agent Keyboard in five minutes</p>
-          <p>Set it up entirely in the browser: it runs on a Sprite in your own Fly account with your own Claude plan, even before you have a site. I built the move from self-hosting to the managed control plane.</p>
-        </div>
-        <span class="go">Start ↗</span>
-      </a>
-      <a class="code" href="https://github.com/vibhasjain/agent-keyboard-cloud" target="_blank" rel="noopener">GitHub ↗</a>
+      <img class="shot" src="/projects/agent-keyboard-cloud.jpg" alt="" width="1200" height="630" loading="lazy">
+      <div>
+        <p class="eyebrow">Open source, with Vibhas Jain</p>
+        <h3><a href="https://agentkeyboard.com/start" target="_blank" rel="noopener">Agent Keyboard Cloud</a></h3>
+        <p class="tag">Your own Agent Keyboard in five minutes</p>
+        <p>Set it up entirely in the browser: it runs on a Sprite in your own Fly account with your own Claude plan, even before you have a site. I built the move from self-hosting to the managed control plane.</p>
+        <a class="code" href="https://github.com/vibhasjain/agent-keyboard-cloud" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </li>
     <li class="project">
-      <a href="https://github.com/anymcp-chat/agentbar.md" target="_blank" rel="noopener">
-        <div><h3>agentbar.md</h3><div class="meta">Open standard, v0.1 draft</div></div>
-        <div>
-          <p class="tag">Chat bars that share a page</p>
-          <p>A small convention that lets several AI chat bars live on one web page without clashing: they take turns opening, move aside for a docked panel, and stack their pills. Agent Keyboard and anymcp follow all four rules.</p>
-        </div>
-        <span class="go">GitHub ↗</span>
-      </a>
+      <div>
+        <p class="eyebrow">Open standard, v0.1 draft</p>
+        <h3><a href="https://github.com/anymcp-chat/agentbar.md" target="_blank" rel="noopener">agentbar.md</a></h3>
+        <p class="tag">Chat bars that share a page</p>
+        <p>A small convention that lets several AI chat bars live on one web page without clashing: they take turns opening, move aside for a docked panel, and stack their pills. Agent Keyboard and anymcp follow all four rules.</p>
+      </div>
     </li>
   </ul>
 </main>
 
 <footer class="site-footer">
+  <span>© 2026 Lingxiao Xia</span>
   <nav class="site-nav" aria-label="Footer links">
     <a href="https://github.com/xialingxiao" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
     <a href="https://cv.lingxiao.io" aria-label="CV" title="CV"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></a>

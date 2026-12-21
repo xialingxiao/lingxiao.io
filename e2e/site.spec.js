@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function axe(page, where) {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // check final colours, not mid-fade
   await page.addScriptTag({ url: AXE });
   const { violations } = await page.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
   for (const v of violations) found.push({ where, id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map(n => n.target.join(' ')) });
@@ -22,8 +23,8 @@ test('home: hero, nav and projects', async ({ page }, info) => {
   await expect(header.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/xialingxiao');
   await expect(header.getByRole('link', { name: 'CV' })).toHaveAttribute('href', 'https://cv.lingxiao.io');
   await expect(header.getByRole('link', { name: 'CV' })).not.toHaveAttribute('target', '_blank');
-  await expect(page.locator('.project')).toHaveCount(5);
-  for (const host of ['anymcp.chat', 'minmax.page', 'agentkeyboard.com']) {
+  await expect(page.locator('.project')).toHaveCount(6);
+  for (const host of ['anymcp.chat', 'onionskin.studio', 'minmax.page', 'agentkeyboard.com']) {
     await expect(page.locator(`.project a[href^="https://${host}"]`).first()).toBeVisible();
   }
   // Every preview image loads.
@@ -51,12 +52,13 @@ test('theme toggle switches and persists', async ({ page }, info) => {
   await axe(page, `home (light, ${info.project.name})`);
 });
 
-test('keyboard: links and toggle are reachable', async ({ page }) => {
+test('keyboard: links and toggle are reachable', async ({ page }, info) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(page.locator(':focus')).toHaveAttribute('href', '/');
   await page.keyboard.press('Tab');
-  await expect(page.locator(':focus')).toHaveAccessibleName('GitHub');
+  // The text "Projects" link is hidden on phones.
+  await expect(page.locator(':focus')).toHaveAccessibleName(info.project.name === 'phone' ? 'GitHub' : 'Projects');
 });
 
 test('404 page', async ({ page }, info) => {
