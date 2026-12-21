@@ -42,7 +42,7 @@
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; padding: 80px 0 96px; }
   .hero h1 { margin: 0 0 24px; font-size: clamp(44px, 7vw, 72px); line-height: 1.02; font-weight: 600; letter-spacing: -.03em; }
   .hero h1 .serif { display: inline-block; margin-top: 12px; font-size: .4em; line-height: 1.2; letter-spacing: -.01em; }
-  .now { margin: 0 0 32px; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
+  .now { display: flex; align-items: center; gap: 6px; margin: 0 0 32px; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgb(var(--ink) / .25); font-size: 14px; font-weight: 500; text-decoration: none; }
   .btn.primary { background: rgb(var(--ink)); color: rgb(var(--paper)); border-color: transparent; }
@@ -108,8 +108,8 @@
 <main>
   <section class="hero">
     <div>
-      <h1>Lingxiao Xia<br><span class="serif">Aspiring builder, ex-founder, not a real doctor 🎓</span></h1>
-      <p class="now">San Jose</p>
+      <h1>Dr. Lingxiao Xia<br><span class="serif">Aspiring builder, ex-founder, not a real doctor 🎓</span></h1>
+      <p class="now"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>San Jose</p>
       <div class="actions">
         <a class="btn primary" href="#projects">See projects</a>
         <a class="btn" href="https://cv.lingxiao.io">Read CV ↗</a>
