@@ -65,8 +65,7 @@
   .project p { margin: 0 0 16px; color: rgb(var(--ink) / .69); }
   .project .shot { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 10px; border: 1px solid rgb(var(--ink) / .08); }
   .project:not(.featured) .shot { margin-bottom: 16px; }
-  .project .code { position: relative; z-index: 1; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
-  @media (hover: hover) { .project:not(.featured):hover { border-color: rgb(var(--ink) / .3); } .project .code:hover { color: rgb(var(--ink)); } }
+  @media (hover: hover) { .project:not(.featured):hover { border-color: rgb(var(--ink) / .3); } }
 
   .site-footer { max-width: 1080px; margin: 0 auto; padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgb(var(--ink) / .08); box-sizing: border-box; font-size: 14px; color: rgb(var(--ink) / var(--muted)); }
   .site-footer .site-nav { color: inherit; }
@@ -138,7 +137,8 @@
         <h3><a href="https://onionskin.studio" target="_blank" rel="noopener">onionskin.studio</a></h3>
         <p class="tag">Design the motion before you build it</p>
         <p>Sketch your UI's motion, get it critiqued by an AI motion director, and export the CSS. Your agent edits the scene through an MCP server, and every edit comes back with a picture of the result.</p>
-        <div class="actions"><a class="btn chip" href="https://onionskin.studio" target="_blank" rel="noopener">onionskin.studio ↗</a></div>
+        <div class="actions"><a class="btn chip" href="https://onionskin.studio" target="_blank" rel="noopener">onionskin.studio ↗</a>
+          <a class="btn chip" href="https://github.com/onionskin-studio/onionskin.studio" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </li>
     <li class="project">
@@ -148,6 +148,7 @@
         <h3><a href="https://minmax.page" target="_blank" rel="noopener">minmax.page</a></h3>
         <p class="tag">Minimal styling, maximum substance</p>
         <p>Stop formatting your CV: minmax handles the layout, you bring the experience. Write and publish it from Claude, ChatGPT or Cursor through an MCP server, find people by skill in Explore, then message the people who connect, or let its built-in agent edit your page and reply for you.</p>
+        <div class="actions"><a class="btn chip" href="https://minmax.page" target="_blank" rel="noopener">minmax.page ↗</a></div>
       </div>
     </li>
     <li class="project">
@@ -157,7 +158,8 @@
         <h3><a href="https://agentkeyboard.com" target="_blank" rel="noopener">Agent Keyboard</a></h3>
         <p class="tag">Change your app by talking to it</p>
         <p>A prompt bar that edits the site it sits on: ask for a change, and a real Claude Code session edits the repo and ships it. I built Sandboxes, Notes, @mentions, webhooks, and moving a site between servers.</p>
-        <a class="code" href="https://github.com/vibhasjain/agent-keyboard" target="_blank" rel="noopener">GitHub ↗</a>
+        <div class="actions"><a class="btn chip" href="https://agentkeyboard.com" target="_blank" rel="noopener">agentkeyboard.com ↗</a>
+          <a class="btn chip" href="https://github.com/vibhasjain/agent-keyboard" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </li>
     <li class="project">
@@ -167,7 +169,8 @@
         <h3><a href="https://agentkeyboard.com/start" target="_blank" rel="noopener">Agent Keyboard Cloud</a></h3>
         <p class="tag">Your own Agent Keyboard in five minutes</p>
         <p>Set it up entirely in the browser: it runs on a Sprite in your own Fly account with your own Claude plan, even before you have a site. I built the move from self-hosting to the managed control plane.</p>
-        <a class="code" href="https://github.com/vibhasjain/agent-keyboard-cloud" target="_blank" rel="noopener">GitHub ↗</a>
+        <div class="actions"><a class="btn chip" href="https://agentkeyboard.com/start" target="_blank" rel="noopener">agentkeyboard.com/start ↗</a>
+          <a class="btn chip" href="https://github.com/vibhasjain/agent-keyboard-cloud" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </li>
     <li class="project">
@@ -176,6 +179,7 @@
         <h3><a href="https://github.com/anymcp-chat/agentbar.md" target="_blank" rel="noopener">agentbar.md</a></h3>
         <p class="tag">Chat bars that share a page</p>
         <p>A small convention that lets several AI chat bars live on one web page without clashing: they take turns opening, move aside for a docked panel, and stack their pills. Agent Keyboard and anymcp follow all four rules.</p>
+        <div class="actions"><a class="btn chip" href="https://github.com/anymcp-chat/agentbar.md" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </li>
   </ul>
